@@ -44,6 +44,14 @@
   color: var(--secondary);
 }
 
+.bottom-nav-item:nth-child(3) {
+  color: var(--secondary);
+}
+
+.bottom-nav-item:nth-child(3) svg {
+  color: var(--secondary);
+}
+
 /* Show bottom nav on mobile */
 @media (max-width: 600px) {
   .bottom-nav {

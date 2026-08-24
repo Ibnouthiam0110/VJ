@@ -22,7 +22,32 @@ export default function Home() {
   const clipsRef = useRef<HTMLDivElement>(null)
   const exclusiveRef = useRef<HTMLDivElement>(null)
   const [clipsToShow, setClipsToShow] = useState(6)
+  const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0)
+  const [showIndicator, setShowIndicator] = useState(true)
+  const heroPhotos = ['/images/hero/mouhamed.jfif', '/images/VJ2.png', '/images/hero/mouhamed.jfif']
+  const videoRef = useRef<HTMLVideoElement>(null)
   const { toggleMusic, isPlaying: isHeroMusicPlaying } = useBackgroundMusic()
+
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowIndicator(false), 3000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    const handleTimeUpdate = () => {
+      if (video.currentTime >= 177) { // 2:57
+        video.currentTime = 0
+        video.play()
+      }
+    }
+
+    video.addEventListener('timeupdate', handleTimeUpdate)
+    return () => video.removeEventListener('timeupdate', handleTimeUpdate)
+  }, [])
 
   useEffect(() => {
     if (!exclusiveRef.current) return
@@ -76,21 +101,40 @@ const songsWithoutAlbum = songs
     <div className="page">
       {/* HERO */}
       <section className="hero" id="accueil">
-        <div className="hero-image">
+        {/* VIDEO MP4 - Desktop only */}
+        <div className="hero-video-desktop">
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            playsInline
+            style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', top: 0, left: 0 }}
+          >
+            <source src="/hero.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        {/* CAROUSEL PHOTOS - Mobile/Tablet */}
+        <div className="hero-carousel-mobile">
           <img
-            src="/images/hero/mouhamed.jfif"
+            src={heroPhotos[currentPhotoIndex]}
             alt={t('hero.name')}
+            style={{ cursor: 'pointer', width: '100%', height: '100%', objectFit: 'cover' }}
             onClick={toggleMusic}
-            style={{ cursor: 'pointer' }}
             title={t('hero.click_to_listen')}
           />
-          <div className="hero-image-indicator" onClick={toggleMusic}>
-            <FaPlay /> {t('hero.click_text')}
-          </div>
+          {showIndicator && (
+            <div className="hero-image-indicator" onClick={toggleMusic}>
+              <FaPlay /> {t('hero.click_text')}
+            </div>
+          )}
         </div>
+
+        {/* HERO CONTENT - Wally Seck Style */}
         <div className="hero-content">
-          <h1>{t('hero.name')}</h1>
-          <p className="tagline">{t('hero.tagline_desktop')}</p>
+          <p className="hero-label">{t('hero.tagline_mobile')}</p>
+          <h1 className="hero-title">{t('hero.name')}</h1>
+          <p className="hero-subtitle">{t('hero.tagline_desktop')}</p>
           <div className="hero-actions">
             <a href="#musique" className="hero-btn primary"><FaPlay style={{ marginRight: '0.5rem', display: 'inline' }} /> {t('hero.listen_btn')}</a>
             <a href="#concerts" className="hero-btn"><FaCalendar style={{ marginRight: '0.5rem', display: 'inline' }} /> {t('hero.agenda_btn')}</a>
@@ -890,7 +934,7 @@ const songsWithoutAlbum = songs
             {selectedAlbum.songs && selectedAlbum.songs.length === 1 ? (
               // CLIP LAYOUT - Video centered
               <div style={{ width: '100%', display: 'flex', flexDirection: 'column', padding: '2rem' }}>
-                <h2 style={{ margin: '0 0 1.5rem 0', color: '#d4af37', fontSize: '1.3rem', fontWeight: 700, textAlign: 'center' }}>{selectedAlbum.title}</h2>
+                <h2 style={{ margin: '3.5rem 0 1.5rem 0', color: '#d4af37', fontSize: '1.3rem', fontWeight: 700, textAlign: 'center' }}>{selectedAlbum.title}</h2>
 
                 {selectedSong && selectedSong.youtubeUrl && (
                   <div style={{ marginBottom: '1.5rem', width: '100%' }}>
@@ -928,7 +972,7 @@ const songsWithoutAlbum = songs
                     }}
                   />
 
-                  <h2 style={{ margin: '0 0 0.5rem 0', color: '#d4af37', fontSize: '1.5rem', fontWeight: 700, textAlign: 'center' }}>{selectedAlbum.title}</h2>
+                  <h2 style={{ margin: '3.5rem 0 0.5rem 0', color: '#d4af37', fontSize: '1.5rem', fontWeight: 700, textAlign: 'center' }}>{selectedAlbum.title}</h2>
                   <p style={{ color: '#999', marginBottom: '1.5rem', fontSize: '0.85rem', textAlign: 'center' }}>
                     {new Date(selectedAlbum.releaseDate).getFullYear()}
                   </p>

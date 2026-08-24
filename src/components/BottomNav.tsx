@@ -21,19 +21,19 @@ export default function BottomNav() {
       </button>
       <button
         className="bottom-nav-item"
-        onClick={() => scrollToSection('musique')}
-        title="Albums"
-      >
-        <FaMusic />
-        <span>Albums</span>
-      </button>
-      <button
-        className="bottom-nav-item"
         onClick={() => scrollToSection('biographie')}
         title="Biographie"
       >
         <FaUser />
         <span>Bio</span>
+      </button>
+      <button
+        className="bottom-nav-item"
+        onClick={() => scrollToSection('musique')}
+        title="Albums"
+      >
+        <FaMusic />
+        <span>Albums</span>
       </button>
       <button
         className="bottom-nav-item"
