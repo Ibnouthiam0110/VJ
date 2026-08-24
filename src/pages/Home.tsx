@@ -22,7 +22,7 @@ export default function Home() {
   const clipsRef = useRef<HTMLDivElement>(null)
   const exclusiveRef = useRef<HTMLDivElement>(null)
   const [clipsToShow, setClipsToShow] = useState(6)
-  const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0)
+  const [currentPhotoIndex] = useState(0)
   const [showIndicator, setShowIndicator] = useState(true)
   const heroPhotos = ['/images/hero/mouhamed.jfif', '/images/VJ2.png', '/images/hero/mouhamed.jfif']
   const videoRef = useRef<HTMLVideoElement>(null)
