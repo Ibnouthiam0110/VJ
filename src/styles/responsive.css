@@ -1,0 +1,420 @@
+/* Layout corrections for phones, tablets and laptops, loaded after pages.css. */
+
+/* Gold line under the artist's name, centred under it */
+.hero-content .hero-title::after {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* Tablets and phones: the opening picture fills the screen under the menu bar, and above
+   the shortcut bar on phones, so the two buttons are visible without scrolling. */
+@media (max-width: 768px) {
+  .hero {
+    height: calc(100vh - 84px) !important;
+    height: calc(100svh - 84px) !important;
+    min-height: 420px !important;
+  }
+
+  .hero-content {
+    padding-bottom: 2.5rem !important;
+  }
+
+  /* "Tap to listen" hint: at the top of the photo, clear of the buttons */
+  .hero-image-indicator {
+    top: 1.25rem;
+    bottom: auto;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    height: calc(100vh - 124px - env(safe-area-inset-bottom)) !important;
+    height: calc(100svh - 124px - env(safe-area-inset-bottom)) !important;
+    min-height: 400px !important;
+  }
+
+  .hero-content {
+    padding: 0 1.25rem 1.75rem !important;
+  }
+
+  .hero-actions {
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    gap: 0.75rem !important;
+    margin-top: 1.5rem;
+  }
+
+  .hero-btn {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    min-width: 0;
+    padding: 0.85rem 0.75rem !important;
+    font-size: 0.85rem !important;
+    white-space: nowrap;
+  }
+}
+
+/* Sections drawn wider than the page only do so when there is room for it. */
+@media (max-width: 1280px) {
+  .accomplishments-section,
+  .social-stats-section,
+  .exclusive-video-section {
+    width: 100% !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+  }
+}
+
+/* Photo and clip grids never push the page sideways */
+.gallery-grid {
+  min-width: 0 !important;
+}
+
+@media (min-width: 601px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)) !important;
+  }
+}
+
+/* Album cards: the cover opens the album, the play badge sits on the cover */
+
+.card-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background-color: #111;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.4s ease;
+}
+
+.card .card-cover img {
+  display: block;
+  border-radius: 0;
+  transition: scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s ease;
+}
+
+.card:hover .card-cover {
+  box-shadow: 0 26px 44px -22px rgba(212, 175, 55, 0.55);
+}
+
+.card:hover .card-cover img {
+  scale: 1.04;
+  filter: brightness(1.06);
+}
+
+.card-cover:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+.card-play {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  background-color: var(--secondary);
+  color: #000;
+  font-size: 1.05rem;
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.85);
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.2s ease;
+}
+
+.card-play svg {
+  margin-left: 3px;
+}
+
+.card:hover .card-play,
+.card-cover:focus-visible .card-play {
+  background-color: #f0d273;
+  transform: scale(1.1);
+}
+
+.grid > .card:hover {
+  transform: translateY(-6px);
+}
+
+.card .year {
+  margin: 0.1rem 0 0;
+  padding: 0 !important;
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 2rem 1.25rem !important;
+    padding: 0 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.5rem 0.9rem !important;
+    padding: 0 !important;
+  }
+
+  .card h3 {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .card-play {
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Exclusive video: player and details side by side, stacked on small screens */
+
+#exclusive .video-container {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) !important;
+  flex-direction: unset !important;
+  gap: clamp(1rem, 2.5vw, 2rem) !important;
+  align-items: stretch !important;
+  max-width: 1200px !important;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+}
+
+.exclusive-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-radius: 0.75rem;
+  background-color: #000;
+  overflow: hidden;
+}
+
+.exclusive-poster {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+}
+
+.exclusive-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.exclusive-play:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.exclusive-play span {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 8vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--secondary);
+  color: #000;
+  font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.exclusive-play span svg {
+  margin-left: 0.12em;
+}
+
+.exclusive-play:hover span,
+.exclusive-play:focus-visible span {
+  transform: scale(1.08);
+}
+
+.exclusive-play:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: -6px;
+}
+
+.exclusive-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-radius: 0.75rem;
+  background: rgba(212, 175, 55, 0.02);
+}
+
+.exclusive-info > div {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  #exclusive .video-container {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .exclusive-info {
+    padding: 1.5rem !important;
+  }
+
+  .exclusive-info h3 {
+    font-size: 1.6rem !important;
+  }
+}
+
+/* Figures: four across on large screens, two across below */
+.social-stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.social-stat-card {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .social-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    max-width: 560px;
+  }
+}
+
+/* Figures: readable on phones */
+@media (max-width: 600px) {
+  .social-stats-grid {
+    gap: 0.75rem !important;
+    padding: 0 !important;
+  }
+
+  .social-stat-card {
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 1.2rem 0.6rem !important;
+    aspect-ratio: auto !important;
+  }
+
+  .social-stat-card .stat-logo {
+    margin-bottom: 0.4rem;
+    font-size: 2rem;
+  }
+
+  .social-stat-card .stat-number {
+    font-size: 1.5rem;
+  }
+
+  .social-stat-card .stat-growth {
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem !important;
+  }
+
+  .social-stat-card .stat-platform {
+    font-size: 0.68rem !important;
+  }
+}
+
+/* Pages opened from shared links (/bio, /music, /blog, /agenda...): same dark look as the home page */
+
+.page > h1,
+.clips-header h1,
+.exclusive-header h1 {
+  background: none !important;
+  color: #fff;
+  -webkit-text-fill-color: currentColor !important;
+  font-size: clamp(2rem, 5vw, 3.2rem) !important;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.page > h1 {
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2rem) 0;
+}
+
+.page > h1 + * {
+  padding-right: clamp(1.25rem, 4vw, 2rem);
+  padding-left: clamp(1.25rem, 4vw, 2rem);
+}
+
+.page > h1::after {
+  margin-top: 0.9rem;
+}
+
+.bio-container,
+.contact-container .contact-form,
+.concerts-list .concert-card {
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  box-shadow: none !important;
+  color: #e8e8e8;
+}
+
+.concerts-list .concert-card {
+  border-left: 4px solid var(--secondary);
+}
+
+.concerts-list .concert-card.past {
+  border-left-color: #666;
+}
+
+.concert-info h3,
+.contact-container h2,
+.contact-container .form-group label {
+  color: #fff;
+}
+
+.concert-info p,
+.bio-text {
+  color: #bdbdbd;
+}
+
+.contact-container .form-group input,
+.contact-container .form-group textarea {
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background-color: #111;
+  color: #fff;
+}
+
+.contact-container .form-group input:focus,
+.contact-container .form-group textarea:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+@media (max-width: 768px) {
+  .contact-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .bio-container {
+    flex-direction: column;
+    padding: 1.5rem;
+  }
+
+  .concerts-list .concert-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    text-align: left;
+  }
+
+  .concerts-list .concert-card .btn {
+    margin-left: 0;
+  }
+}

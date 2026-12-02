@@ -28,6 +28,7 @@ export default function Lightbox({ images, initialIndex, onClose }: LightboxProp
 
   return (
     <div
+      className="vj-overlay"
       style={{
         position: 'fixed',
         top: 0,

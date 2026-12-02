@@ -19,6 +19,11 @@ const resources = {
   }
 }
 
+// Keeps the page language in step with the chosen one (screen readers, browser translation).
+i18n.on('languageChanged', (language) => {
+  document.documentElement.lang = language.split('-')[0]
+})
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)

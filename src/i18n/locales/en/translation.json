@@ -8,7 +8,13 @@
     "news": "News",
     "gallery": "Gallery",
     "concerts": "Concerts",
-    "contact": "Contact"
+    "contact": "Contact",
+    "main_menu": "Main menu",
+    "shortcuts": "Shortcuts",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "bio_short": "Bio",
+    "language": "Language"
   },
   "hero": {
     "name": "Mouhamed VJ",
@@ -35,6 +41,7 @@
   },
   "accomplishments": {
     "title": "HIS ACCOMPLISHMENTS",
+    "subtitle": "A remarkable journey, crowned with success",
     "palmares_distinctions": "AWARDS & DISTINCTIONS",
     "records_certifications": "RECORDS & CERTIFICATIONS",
     "platinum": "PLATINUM",
@@ -50,6 +57,8 @@
     "views_100m": "100 million views",
     "kaay_waay_views": "63M+",
     "youtube_record_senegal": "YouTube Record Senegal",
+    "platinum_single_amc": "AMC Platinum single",
+    "gold_record_amc": "AMC Gold record",
     "youtube_record": {
       "title": "Historic YouTube Record",
       "description": "His song Kaay Waay is the most viewed clip in history for a solo Senegalese artist, accumulating over 63 million views."
@@ -93,7 +102,8 @@
     "view_more": "View More",
     "now_playing": "NOW PLAYING",
     "songs_count": "Songs",
-    "lyrics": "Lyrics"
+    "lyrics": "Lyrics",
+    "watch_on_youtube": "Video not starting? Watch it on YouTube"
   },
   "gallery": {
     "title": "Gallery",
@@ -218,7 +228,8 @@
     "title": "VIDEOS & CLIPS",
     "view_more": "View More",
     "view_less": "View Less",
-    "clip_label": "CLIP"
+    "clip_label": "CLIP",
+    "single_label": "SINGLE"
   },
   "concerts_section": {
     "title": "Tours & Upcoming Concerts",

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { getAlbums } from '../api'
+import { getAlbums, mediaUrl } from '../api'
 import { useTranslation } from 'react-i18next'
 import '../styles/pages.css'
 
@@ -15,10 +15,10 @@ export default function Music() {
       <div className="grid">
         {albums?.map((album: any) => (
           <div key={album.id} className="card">
-            {album.coverImage && <img src={album.coverImage} alt={album.title} />}
+            {album.coverImage && <img src={mediaUrl(album.coverImage)} alt={album.title} />}
             <h2>{album.title}</h2>
             {album.description && <p>{album.description}</p>}
-            <p className="year">{new Date(album.releaseDate).getFullYear()}</p>
+            <p className="year">{new Date(album.releaseDate).getUTCFullYear()}</p>
             {album.songs && <p>{album.songs.length} {t('music.songs')}</p>}
           </div>
         ))}

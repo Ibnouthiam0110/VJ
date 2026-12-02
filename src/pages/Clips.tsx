@@ -9,7 +9,7 @@ export default function Clips() {
   const [selectedSong, setSelectedSong] = useState<any>(null)
 
   // Filter songs that have a YouTube URL
-  const clips = songsData?.data?.filter((song: any) => song.youtubeUrl) || []
+  const clips = (Array.isArray(songsData) ? songsData : songsData?.data)?.filter((song: any) => song.youtubeUrl) || []
 
   const getYoutubeId = (url: string) => {
     if (url.includes('watch?v=')) {
@@ -24,7 +24,7 @@ export default function Clips() {
     <div className="page">
       <div className="clips-header">
         <p className="clips-badge">DERNIÈRES SORTIES</p>
-        <h1>VIDÉOS & CLIPS <span className="highlight">CLIPS</span></h1>
+        <h1>VIDÉOS & <span className="highlight">CLIPS</span></h1>
       </div>
 
       <div className="clips-grid">

@@ -8,7 +8,13 @@
     "news": "Actualités",
     "gallery": "Galerie",
     "concerts": "Concerts",
-    "contact": "Contact"
+    "contact": "Contact",
+    "main_menu": "Menu principal",
+    "shortcuts": "Raccourcis",
+    "open_menu": "Ouvrir le menu",
+    "close_menu": "Fermer le menu",
+    "bio_short": "Bio",
+    "language": "Langue"
   },
   "hero": {
     "name": "Mouhamed VJ",
@@ -35,6 +41,7 @@
   },
   "accomplishments": {
     "title": "SES ACCOMPLISSEMENTS",
+    "subtitle": "Un parcours remarquable, couronné de succès",
     "palmares_distinctions": "PALMARÈS & DISTINCTIONS",
     "records_certifications": "RECORDS & CERTIFICATIONS",
     "platinum": "PLATINE",
@@ -50,6 +57,8 @@
     "views_100m": "100 millions de vues",
     "kaay_waay_views": "63M+",
     "youtube_record_senegal": "Record YouTube Sénégal",
+    "platinum_single_amc": "Single de platine AMC",
+    "gold_record_amc": "Disque d'or AMC",
     "youtube_record": {
       "title": "Record Historique YouTube",
       "description": "Son morceau Kaay Waay est le clip le plus vu de l'histoire pour un artiste solo sénégalais, cumulant plus de 63 millions de vues."
@@ -93,7 +102,8 @@
     "view_more": "Voir plus",
     "now_playing": "EN LECTURE",
     "songs_count": "Chansons",
-    "lyrics": "Paroles"
+    "lyrics": "Paroles",
+    "watch_on_youtube": "La vidéo ne démarre pas ? Regardez-la sur YouTube"
   },
   "gallery": {
     "title": "Galerie",
@@ -218,7 +228,8 @@
     "title": "VIDÉOS & CLIPS",
     "view_more": "Voir plus",
     "view_less": "Voir moins",
-    "clip_label": "CLIP"
+    "clip_label": "CLIP",
+    "single_label": "SINGLE"
   },
   "concerts_section": {
     "title": "Tournées & Concerts à Venir",

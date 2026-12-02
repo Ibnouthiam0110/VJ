@@ -301,8 +301,7 @@
   padding: 0 2rem;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&display=swap');
-
+/* Cinzel is loaded in index.html: an @import placed here would be ignored by browsers. */
 .hero-label {
   font-size: 2.8rem;
   color: var(--secondary);
@@ -516,7 +515,8 @@
 }
 
 .hero-btn.primary:hover {
-  color: var(--white);
+  background-color: #e6c460;
+  color: var(--primary);
 }
 
 /* Grid for albums/cards */
@@ -2132,23 +2132,6 @@
     font-size: 1.8rem !important;
   }
 
-  .certifications-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 1rem !important;
-  }
-
-  .certification-card {
-    padding: 1.5rem 1rem !important;
-  }
-
-  .certification-badge {
-    width: 90px !important;
-    height: 90px !important;
-    min-width: 90px !important;
-    min-height: 90px !important;
-    border-radius: 50% !important;
-  }
-
   .record-item {
     padding: 1.5rem 1rem !important;
   }
@@ -2449,19 +2432,6 @@
   color: var(--secondary);
 }
 
-.section-label {
-  color: var(--secondary);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  border-radius: 2rem;
-}
-
 .accomplishments-subsection h2::after {
   content: '';
   display: block;
@@ -2470,82 +2440,6 @@
   background-color: var(--secondary);
   margin-top: 0.8rem;
   margin-bottom: 2rem;
-}
-
-/* CERTIFICATIONS GRID */
-.certifications-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
-}
-
-.certification-card {
-  text-align: center;
-  position: relative;
-  padding: 2rem 1.5rem;
-}
-
-.certification-badge {
-  position: relative;
-  width: 220px;
-  height: 220px;
-  margin: 0 auto 2rem;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.05) 100%);
-  border: 3px solid rgba(212, 175, 55, 0.5);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), inset 0 0 40px rgba(212, 175, 55, 0.15);
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: var(--secondary);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-@media (max-width: 768px) {
-  .certification-badge {
-    width: 180px;
-    height: 180px;
-    font-size: 2rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .certification-badge {
-    width: 160px;
-    height: 160px;
-    font-size: 1.5rem;
-  }
-}
-
-.badge-inner {
-  width: 130px;
-  height: 130px;
-  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
-  border: 2px solid var(--secondary);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--secondary);
-  font-weight: 800;
-  font-size: 1.3rem;
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
-}
-
-.certification-card h4 {
-  color: var(--white);
-  font-size: 1.3rem;
-  margin-bottom: 0.5rem;
-  font-weight: 700;
-}
-
-.certification-card p {
-  color: #aaa;
-  font-size: 0.9rem;
 }
 
 /* ACHIEVEMENTS GRID */
@@ -2673,11 +2567,6 @@
   /* ACCOMPLISHMENTS RESPONSIVE */
   .accomplishments-subsection h2 {
     font-size: 1.8rem;
-  }
-
-  .certifications-grid {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem;
   }
 
   .achievement-card {
@@ -3736,22 +3625,6 @@
   .record-icon {
     font-size: 2rem;
     min-width: 40px;
-  }
-
-  .certification-card {
-    padding: 1rem;
-  }
-
-  .certification-badge {
-    width: 90px !important;
-    height: 90px !important;
-    min-width: 90px !important;
-    min-height: 90px !important;
-    border-radius: 50% !important;
-  }
-
-  .badge-inner {
-    font-size: 0.8rem;
   }
 
   .bio-image-container {

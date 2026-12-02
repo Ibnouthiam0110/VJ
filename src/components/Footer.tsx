@@ -1,10 +1,35 @@
-import { FaFacebook, FaInstagram, FaYoutube, FaSpotify, FaTwitter, FaTiktok } from 'react-icons/fa'
+import { useQuery } from '@tanstack/react-query'
+import { FaFacebook, FaInstagram, FaYoutube, FaSpotify, FaTwitter, FaTiktok, FaSnapchat } from 'react-icons/fa'
+import { MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { getArtist } from '../api'
+import { useSectionNavigation } from '../hooks/useSectionNavigation'
 import '../styles/Footer.css'
+
+const SOCIAL_NETWORKS = [
+  { key: 'facebook', label: 'Facebook', icon: FaFacebook },
+  { key: 'instagram', label: 'Instagram', icon: FaInstagram },
+  { key: 'youtube', label: 'YouTube', icon: FaYoutube },
+  { key: 'spotify', label: 'Spotify', icon: FaSpotify },
+  { key: 'twitter', label: 'Twitter', icon: FaTwitter },
+  { key: 'tiktok', label: 'TikTok', icon: FaTiktok },
+  { key: 'snapchat', label: 'Snapchat', icon: FaSnapchat },
+]
 
 export default function Footer() {
   const { t } = useTranslation()
   const currentYear = new Date().getFullYear()
+  const { data: artist } = useQuery({ queryKey: ['artist'], queryFn: () => getArtist() })
+  // Links come from the artist space; until they are filled in, the usual icons stay in place.
+  const configured = SOCIAL_NETWORKS.filter(({ key }) => artist?.socialLinks?.[key])
+  const networks = configured.length > 0 ? configured : SOCIAL_NETWORKS.filter(({ key }) => key !== 'snapchat')
+  const goToSection = useSectionNavigation()
+
+  const openSection = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
+    event.preventDefault()
+    goToSection(id)
+  }
 
   return (
     <footer className="footer">
@@ -17,22 +42,24 @@ export default function Footer() {
         <div className="footer-section">
           <h3>{t('footer.navigation')}</h3>
           <ul>
-            <li><a href="/">{t('footer.home')}</a></li>
-            <li><a href="/bio">{t('footer.bio')}</a></li>
-            <li><a href="/music">{t('footer.music')}</a></li>
-            <li><a href="/blog">{t('footer.news')}</a></li>
+            <li><a href="/#accueil" onClick={(event) => openSection(event, 'accueil')}>{t('footer.home')}</a></li>
+            <li><a href="/#biographie" onClick={(event) => openSection(event, 'biographie')}>{t('footer.bio')}</a></li>
+            <li><a href="/#musique" onClick={(event) => openSection(event, 'musique')}>{t('footer.music')}</a></li>
+            <li><a href="/#actualites" onClick={(event) => openSection(event, 'actualites')}>{t('footer.news')}</a></li>
           </ul>
         </div>
 
         <div className="footer-section">
           <h3>{t('footer.social_links')}</h3>
           <div className="social-links-footer">
-            <a href="#" aria-label="Facebook"><FaFacebook /></a>
-            <a href="#" aria-label="Instagram"><FaInstagram /></a>
-            <a href="#" aria-label="YouTube"><FaYoutube /></a>
-            <a href="#" aria-label="Spotify"><FaSpotify /></a>
-            <a href="#" aria-label="Twitter"><FaTwitter /></a>
-            <a href="#" aria-label="TikTok"><FaTiktok /></a>
+            {networks.map(({ key, label, icon: Icon }) => {
+              const href = artist?.socialLinks?.[key]
+              return href ? (
+                <a key={key} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}><Icon /></a>
+              ) : (
+                <a key={key} href="#" aria-label={label}><Icon /></a>
+              )
+            })}
           </div>
         </div>
 

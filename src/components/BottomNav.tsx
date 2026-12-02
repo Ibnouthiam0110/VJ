@@ -1,56 +1,36 @@
-import { FaHome, FaMusic, FaUser, FaCalendar, FaEnvelope } from 'react-icons/fa'
+import { FaCalendar, FaEnvelope, FaHome, FaMusic, FaUser } from 'react-icons/fa'
+import { useTranslation } from 'react-i18next'
+import { useActiveSection, useSectionNavigation } from '../hooks/useSectionNavigation'
 import '../styles/BottomNav.css'
 
+const ITEMS = [
+  { id: 'accueil', label: 'header.home', icon: FaHome },
+  { id: 'biographie', label: 'header.bio_short', icon: FaUser },
+  { id: 'musique', label: 'header.music', icon: FaMusic },
+  { id: 'concerts', label: 'header.concerts', icon: FaCalendar },
+  { id: 'contact', label: 'header.contact', icon: FaEnvelope },
+]
+
+// Shortcut bar at the bottom of the screen on phones.
 export default function BottomNav() {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
+  const { t } = useTranslation()
+  const goToSection = useSectionNavigation()
+  const active = useActiveSection()
 
   return (
-    <nav className="bottom-nav">
-      <button
-        className="bottom-nav-item"
-        onClick={() => scrollToSection('accueil')}
-        title="Accueil"
-      >
-        <FaHome />
-        <span>Accueil</span>
-      </button>
-      <button
-        className="bottom-nav-item"
-        onClick={() => scrollToSection('biographie')}
-        title="Biographie"
-      >
-        <FaUser />
-        <span>Bio</span>
-      </button>
-      <button
-        className="bottom-nav-item"
-        onClick={() => scrollToSection('musique')}
-        title="Albums"
-      >
-        <FaMusic />
-        <span>Albums</span>
-      </button>
-      <button
-        className="bottom-nav-item"
-        onClick={() => scrollToSection('concerts')}
-        title="Concerts"
-      >
-        <FaCalendar />
-        <span>Concerts</span>
-      </button>
-      <button
-        className="bottom-nav-item"
-        onClick={() => scrollToSection('contact')}
-        title="Contact"
-      >
-        <FaEnvelope />
-        <span>Contact</span>
-      </button>
+    <nav className="bottom-nav" aria-label={t('header.shortcuts')}>
+      {ITEMS.map(({ id, label, icon: Icon }) => (
+        <button
+          key={id}
+          type="button"
+          className={`bottom-nav-item${active === id ? ' is-active' : ''}`}
+          aria-current={active === id ? 'location' : undefined}
+          onClick={() => goToSection(id)}
+        >
+          <Icon aria-hidden />
+          <span>{t(label)}</span>
+        </button>
+      ))}
     </nav>
   )
 }

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { getBlogPosts } from '../api'
+import { getBlogPosts, mediaUrl } from '../api'
 import { useTranslation } from 'react-i18next'
 import '../styles/pages.css'
 
@@ -15,10 +15,10 @@ export default function Blog() {
       <div className="blog-grid">
         {blog?.data?.map((post: any) => (
           <article key={post.id} className="blog-card">
-            {post.featuredImage && <img src={post.featuredImage} alt={post.title} />}
+            {post.featuredImage && <img src={mediaUrl(post.featuredImage)} alt={post.title} />}
             <h2>{post.title}</h2>
             {post.excerpt && <p>{post.excerpt}</p>}
-            <p className="date">{new Date(post.publishedAt).toLocaleDateString('fr-FR')}</p>
+            <p className="date">{new Date(post.publishedAt).toLocaleDateString('fr-FR', { timeZone: 'UTC' })}</p>
             <a href={`/blog/${post.id}`}>{t('news.read_article')} →</a>
           </article>
         ))}
